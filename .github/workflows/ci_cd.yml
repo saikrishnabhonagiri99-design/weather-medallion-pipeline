@@ -1,0 +1,22 @@
+name: Weather Medallion CI/CD
+
+on:
+push:
+branches: [ "main" ]
+
+jobs:
+validate-and-deploy:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout Repository
+uses: actions/checkout@v4
+
+- name: Set up Python
+uses: actions/setup-python@v5
+with:
+python-version: "3.11"
+
+- name: Validate Python Syntax
+run: |
+python -m py_compile *.py
+echo "All Python notebooks syntax validated successfully!
